@@ -1,12 +1,11 @@
 # Practical Digital Studio
 
-Free, standalone calculators for freelance businesses. Only the public marketing website is included; paid software is not in this repository.
+Ten free client-side freelance calculators, with optional links to our Gumroad products. No backend, credentials, or paid assets.
 
-## Cloudflare Pages
-Create a new Git-integrated Pages project using this repository. Select branch `main`, framework preset None, root directory default, build command `exit 0`, and build output directory `public`. Enable automatic production deployments. No paid services, environment variables, secrets or backend required. Keep the existing deployment until the new URL has been tested.
+Production: https://website-automation.dgrant22.workers.dev
 
-## Local preview
-From the repository root run `python -m http.server 8000 --directory public` and open http://localhost:8000.
+Cloudflare Workers static-only Git deployment: main branch, `npx wrangler deploy`, assets `public/`, existing `wrangler.json`. Keep free plan. Cloudflare handles extensionless HTML routes; sitemap and canonical URLs use those routes.
 
-## Release checklist
-Check all calculator pages, validation, mobile layout, public Gumroad links, privacy page, and robots.txt. Do not commit customer ZIP files, credentials or personal data. Add canonical URLs and sitemap after the production URL is known.
+Test formulas, input boundaries, internal links, accessibility and live deployment before claiming success. Do not add paid software or personal information. Use coherent commits; no force pushes.
+
+Release: 2026-12-12 ET — seven additional calculators, canonical links, sitemap and crawler discovery. Default and edge tests plus finite-output sweeps executed in the authoring environment. Live browser verification pending.

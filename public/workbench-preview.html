@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>Financial Leakage Workbench | Sample evidence reports</title><meta name="description" content="Inspect actual generated sample accounts payable, supplier rebate and refund-adjusted settlement reports from the Financial Leakage Workbench using synthetic records."><link rel="canonical" href="https://website-automation.dgrant22.workers.dev/workbench-preview"><style>*{box-sizing:border-box}body{font:16px/1.6 system-ui,sans-serif;margin:0;background:#f4f7f8;color:#18313c}main{max-width:1040px;margin:auto;padding:24px}header,section{padding:24px;margin-bottom:18px;background:white;border:1px solid #cbd9dd;border-radius:12px}header{background:#183f49;color:white}header a{color:#d5e8e9}h1{font-size:clamp(28px,5vw,42px);line-height:1.15}h2{font-size:23px}a{color:#125b68}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.metric{border:1px solid #cbd9dd;padding:14px;border-radius:8px}.metric strong{display:block;font-size:30px;color:#16616a}.notice{border-left:4px solid #bf8638;background:#fff8e9;padding:14px}summary{cursor:pointer;color:#125b68;font-weight:600}summary:focus,a:focus{outline:3px solid #bf8638;outline-offset:3px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px;border-bottom:1px solid #ccd8dc;text-align:left}th{background:#edf4f4}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}.btn{display:inline-block;padding:12px 18px;border-radius:6px;background:#16616a;color:white;text-decoration:none;font-weight:650}small{color:#536970}</style></head><body><main><header><a href="/">Practical Digital Studio</a><h1>Inspect the workbench before you buy</h1><p>Actual generated v0.5 reports included in the v10 early-access package, using synthetic example transactions only. The layout on this page wraps the original report content for readability.</p></header><section><h2>Sample results at a glance</h2><div class="grid"><div class="metric"><span>Rebate review gap</span><strong>CAD 2,600</strong><small>Estimated entitlement 3,600 less credits 1,000.</small></div><div class="metric"><span>AP review flags</span><strong>4</strong><small>Discounts, duplicate candidate and price variance.</small></div><div class="metric"><span>Net cash overpayment candidate</span><strong>CAD 300</strong><small>After linked refund of CAD 700.</small></div></div><p class="notice">These are separate synthetic scenarios, not actual savings. Review flags can overlap and must not be added together. Verify the original records before acting.</p></section><section><h2>Contractual rebates</h2><details><summary>Inspect the original generated sample report</summary><div class="scroll"><h3>Rebate recovery | Review report</h3>
+<p>As of 2026-12-15</p><p>Potential discrepancies only. Confirm eligibility, completeness, amendments, settlement terms and credits with source records. No audit opinion or recovery guarantee. Amounts are not aggregated across currencies.</p>
+<h4>Reconciliation by contract</h4>
+<table><thead><tr><th>term</th><th>currency</th><th>eligible_spend</th><th>estimated_rebate</th><th>credits</th><th>unreconciled</th><th>past_due</th><th>review_status</th></tr></thead><tbody><tr><td>A</td><td>CAD</td><td>120000.00</td><td>3600.00</td><td>1000.00</td><td>2600.00</td><td>True</td><td>potential overdue gap</td></tr></tbody></table>
+<h4>A — Example supplier</h4>
+<p>Scope: Office supplies | Source: Synthetic demonstration only | Mode: retrospective | Period: 2026-01-01 to 2026-06-30 | Due: 2026-07-31</p>
+<table><thead><tr><th>threshold</th><th>rate</th></tr></thead><tbody><tr><td>0</td><td>0.01</td></tr><tr><td>100000</td><td>0.03</td></tr></tbody></table>
+<h3>Invoices — source rows</h3>
+<table><thead><tr><th>id</th><th>date</th><th>currency</th><th>net_eligible</th><th>included</th></tr></thead><tbody><tr><td>i1</td><td>2026-05-01</td><td>CAD</td><td>120000</td><td>yes</td></tr></tbody></table>
+<h3>Credits — source rows</h3>
+<table><thead><tr><th>id</th><th>date</th><th>currency</th><th>amount</th><th>included</th></tr></thead><tbody><tr><td>c1</td><td>2026-07-01</td><td>CAD</td><td>1000</td><td>yes</td></tr></tbody></table>
+<h4>Input file fingerprints</h4>
+<table><thead><tr><th>file</th><th>sha256</th></tr></thead><tbody><tr><td>terms.csv</td><td>ed0d4ff4e0d5baf7d8a7e5992c76117d37058e98fcbba9ae3260e09162537797</td></tr><tr><td>tiers.csv</td><td>25753cb5697321b3dcb614a51443946cb6bf2f01cf02a557c497b1b8329d852c</td></tr><tr><td>invoices.csv</td><td>700780fd6756bf73239fb6aaf03ead337f209bdd2c8e334644fb563589bd23a0</td></tr><tr><td>credits.csv</td><td>090d4843d50812b0cde3f70498d37c1d621aef82347628d32b895960d7cac891</td></tr></tbody></table>
+</div></details></section><section><h2>Accounts payable review</h2><details><summary>Inspect the original generated sample report</summary><div class="scroll"><h3>Financial leakage | AP review</h3><p>As of 2026-12-15</p><p><strong>Independent review flags; amounts overlap and MUST NOT be summed. No recovery guarantee.</strong></p><table><thead><tr><th>Finding</th><th>Evidence IDs</th><th>Currency</th><th>Indicative amount</th><th>Review notes</th></tr></thead><tbody><tr><td>discount_underclaimed</td><td>P1</td><td>CAD</td><td>20.00</td><td>Recorded full settlement; verify contractual eligibility and deadline basis. Late opportunity is not a receivable.</td></tr><tr><td>discount_opportunity_missed</td><td>P2</td><td>CAD</td><td>20.00</td><td>Recorded full settlement; verify contractual eligibility and deadline basis. Late opportunity is not a receivable.</td></tr><tr><td>duplicate_candidate</td><td>P1, P2</td><td>CAD</td><td>1000.00</td><td>Normalized reference match; verify distinct payments, installments, reversals, reused numbers and refunds.</td></tr><tr><td>price_variance</td><td>L1, P3, C1</td><td>CAD</td><td>100.00</td><td>Invoice-line variance, not confirmed paid overcharge. Source: Synthetic contract</td></tr></tbody></table><h4>Input fingerprints</h4><pre>{
+  &quot;settlements.csv&quot;: &quot;311af37532ee6ca9df0c07a3b256afc2d61be202a4a481f2bd10caa78c4a60d5&quot;,
+  &quot;prices.csv&quot;: &quot;bc2ee7d7b9fb8ce07f9ef38fbf40cb5ddcc646ef0e70e9cf2655763642cae385&quot;,
+  &quot;lines.csv&quot;: &quot;16580cf7beb72d36314e18acf59a5666cf19db556c3107a443984e7aa1c456e4&quot;
+}</pre></div></details></section><section><h2>Refund-adjusted settlements</h2><details><summary>Inspect the original generated sample report</summary><div class="scroll"><h3>Settlement reconciliation</h3><p>Only supplied allocations reconciled. Confirm completeness, currency, cash/refund evidence and original invoice validity. Duplicate bill reference candidates are not additive to cash overpayments.</p><table><tr><th>Bill</th><th>Currency</th><th>Gross</th><th>Net cash</th><th>Credit</th><th>Discount</th><th>Balance</th><th>Status</th></tr><tr><td>B1</td><td>CAD</td><td>1000.00</td><td>1300.00</td><td>0.00</td><td>0.00</td><td>-300.00</td><td>potential cash overpayment</td></tr></table><h4>Source evidence</h4><pre>{
+  &quot;as_of&quot;: &quot;2026-12-15&quot;,
+  &quot;bills&quot;: [
+    {
+      &quot;bill&quot;: &quot;B1&quot;,
+      &quot;entity&quot;: &quot;DEMO&quot;,
+      &quot;vendor&quot;: &quot;V1&quot;,
+      &quot;currency&quot;: &quot;CAD&quot;,
+      &quot;reference&quot;: &quot;INV-01&quot;,
+      &quot;gross&quot;: &quot;1000.00&quot;,
+      &quot;net_cash&quot;: &quot;1300.00&quot;,
+      &quot;credit&quot;: &quot;0.00&quot;,
+      &quot;discount&quot;: &quot;0.00&quot;,
+      &quot;balance&quot;: &quot;-300.00&quot;,
+      &quot;status&quot;: &quot;potential cash overpayment&quot;,
+      &quot;bill_source_row&quot;: 2,
+      &quot;allocation_evidence&quot;: [
+        {
+          &quot;id&quot;: &quot;A1&quot;,
+          &quot;bill&quot;: &quot;B1&quot;,
+          &quot;date&quot;: &quot;2026-10-02&quot;,
+          &quot;kind&quot;: &quot;payment&quot;,
+          &quot;amount&quot;: &quot;600&quot;,
+          &quot;reversal_of&quot;: &quot;&quot;,
+          &quot;payment_ref&quot;: &quot;P1&quot;,
+          &quot;_source_row&quot;: 2
+        },
+        {
+          &quot;id&quot;: &quot;A2&quot;,
+          &quot;bill&quot;: &quot;B1&quot;,
+          &quot;date&quot;: &quot;2026-10-02&quot;,
+          &quot;kind&quot;: &quot;payment&quot;,
+          &quot;amount&quot;: &quot;400&quot;,
+          &quot;reversal_of&quot;: &quot;&quot;,
+          &quot;payment_ref&quot;: &quot;P2&quot;,
+          &quot;_source_row&quot;: 3
+        },
+        {
+          &quot;id&quot;: &quot;A3&quot;,
+          &quot;bill&quot;: &quot;B1&quot;,
+          &quot;date&quot;: &quot;2026-10-02&quot;,
+          &quot;kind&quot;: &quot;payment&quot;,
+          &quot;amount&quot;: &quot;1000&quot;,
+          &quot;reversal_of&quot;: &quot;&quot;,
+          &quot;payment_ref&quot;: &quot;P3&quot;,
+          &quot;_source_row&quot;: 4
+        },
+        {
+          &quot;id&quot;: &quot;A4&quot;,
+          &quot;bill&quot;: &quot;B1&quot;,
+          &quot;date&quot;: &quot;2026-10-03&quot;,
+          &quot;kind&quot;: &quot;refund&quot;,
+          &quot;amount&quot;: &quot;700&quot;,
+          &quot;reversal_of&quot;: &quot;A3&quot;,
+          &quot;payment_ref&quot;: &quot;R1&quot;,
+          &quot;_source_row&quot;: 5
+        }
+      ]
+    }
+  ],
+  &quot;duplicate_bill_reference_candidates&quot;: [],
+  &quot;warning&quot;: &quot;Only supplied allocations reconciled. Confirm completeness, currency, cash/refund evidence and original invoice validity. Duplicate bill reference candidates are not additive to cash overpayments.&quot;,
+  &quot;sha256&quot;: {
+    &quot;bills.csv&quot;: &quot;8cb27ffd35ecbbbbdb0a403a25ce266ad74cd816f224fd4630207e7b39705f47&quot;,
+    &quot;allocations.csv&quot;: &quot;3762e2d005dcff7ece5b094ccdf909d7cadeee75f4b38f043cea64863c029bde&quot;,
+    &quot;mapping.json&quot;: &quot;7f7a75d1cd2c029a9b2837e655519caa6d3315a74d4fb765121ae5733ee7559e&quot;
+  }
+}</pre></div></details></section><section><h2>What you receive</h2><p>Windows early-access source ZIP, desktop launcher, CSV examples, report outputs and documentation. Python 3.10+ with Tkinter is required. Pooled rebates and allocation controls are separate command-line tools; optional import preflight uses Node.js. No native accounting integration or automatic contract extraction.</p><p><a class="btn" href="https://dgrant30.gumroad.com/l/qiyjtr?utm_source=workbench_preview&amp;utm_medium=website&amp;utm_campaign=workbench_launch" rel="noopener noreferrer">Buy on Gumroad — US$99 one time</a></p><p>Single-business license. No audit opinion or guarantee of recovery. <a href="/settlement-check">Try the free settlement checker</a> or <a href="/payment-allocation-guide">read the worked guide</a>.</p></section><footer><a href="/">Home</a> · <a href="/privacy">Privacy</a></footer></main></body></html>

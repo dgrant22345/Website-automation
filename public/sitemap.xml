@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://website-automation.dgrant22.workers.dev/</loc></url>
   <url><loc>https://website-automation.dgrant22.workers.dev/project-profit</loc></url>
@@ -18,4 +18,4 @@
   <url><loc>https://website-automation.dgrant22.workers.dev/settlement-check</loc></url>
   <url><loc>https://website-automation.dgrant22.workers.dev/payment-allocation-guide</loc></url>
   <url><loc>https://website-automation.dgrant22.workers.dev/workbench-preview</loc></url>
-</urlset>
+<url><loc>https://website-automation.dgrant22.workers.dev/invoice-review</loc></url><url><loc>https://website-automation.dgrant22.workers.dev/recruiter-workload</loc></url><url><loc>https://website-automation.dgrant22.workers.dev/resources</loc></url></urlset>

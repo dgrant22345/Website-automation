@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Free Duplicate Invoice Review | Practical Digital Studio</title><meta name="description" content="Review a CSV invoice register for repeated invoice numbers and same-vendor same-amount pairs. Free local browser tool; nothing uploaded."><style>*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#203246;font:16px/1.55 system-ui,sans-serif}main{max-width:950px;margin:auto;padding:30px 16px}h1{font-size:clamp(28px,5vw,42px);line-height:1.15}h2{font-size:21px}.panel{background:white;border:1px solid #d4dde5;border-radius:12px;padding:20px;margin:18px 0}label{display:block;font-weight:650}textarea{width:100%;min-height:180px;border:1px solid #aabac8;border-radius:8px;padding:12px;font:14px/1.5 monospace;margin:8px 0}button{background:#175c64;color:white;border:0;padding:10px 15px;border-radius:7px;font:inherit;cursor:pointer;margin:4px 4px 4px 0}a{color:#175c64}small{color:#526779}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.metric{background:#eff5f6;padding:12px;border-radius:8px}.metric strong{display:block;font-size:25px}.table{overflow:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;border-bottom:1px solid #ddd;overflow-wrap:anywhere}#error{color:#9f2424}code{overflow-wrap:anywhere}button:focus,textarea:focus,input:focus,a:focus{outline:3px solid #437cad;outline-offset:2px}</style><link rel="canonical" href="https://website-automation.dgrant22.workers.dev/invoice-review"><meta property="og:title" content="Duplicate Invoice Review"><meta property="og:url" content="https://website-automation.dgrant22.workers.dev/invoice-review"><meta property="og:type" content="website"></head><body><main>
+<small>PRACTICAL DIGITAL STUDIO · FREE TOOL</small><h1>Duplicate invoice review</h1><p>Identify invoice records worth checking before you authorize payment. This tool flags potential duplicates, not proven duplicate payments, fraud, or recoverable savings.</p>
+<section class="panel"><h2>1. Add invoice records</h2><p>Paste CSV or choose a local file. Required columns: <code>vendor,invoice,amount,currency,date</code>. Use ISO dates (YYYY-MM-DD), three-letter currency codes and positive amounts with up to two decimal places. Maximum 5,000 records / 1 MB. Record numbers count nonblank CSV records (header is record 1), not physical lines. Use vendor IDs instead of names if possible.</p><label for="file">Optional CSV file</label><input id="file" type="file" accept=".csv,text/csv"><label for="csv">Invoice CSV</label><textarea id="csv" spellcheck="false" maxlength="1000000"></textarea><div><button id="sample">Load synthetic example</button><button id="run">Review invoices</button><button id="clear">Clear</button></div><p id="error" role="alert"></p></section>
+<section class="panel" aria-live="polite"><h2>2. Review results</h2><div class="grid"><div class="metric">Valid records<strong id="records">0</strong></div><div class="metric">Repeated invoice groups<strong id="exact">0</strong></div><div class="metric">Possible amount matches<strong id="near">0</strong></div><div class="metric">Flagged records<strong id="flagged">0</strong></div></div><p id="note">Run the review to see results.</p><div class="table"><table><thead><tr><th>Reason</th><th>Vendor</th><th>Currency</th><th>CSV record numbers</th></tr></thead><tbody id="results"></tbody></table></div><button id="download" disabled>Download review CSV</button></section>
+<section class="panel"><h2>3. What to verify</h2><p>Repeated invoice numbers for the same normalized vendor and currency deserve review even if amounts differ. Different invoice numbers for the same vendor, currency and exact amount within seven calendar days may be legitimate recurring purchases. Check original invoices, purchase orders, credit notes and actual payment records before taking action.</p><p>This tool does not reconcile payments, handle credits or zero amounts, identify vendor aliases, or estimate losses. Normalization removes surrounding whitespace and ignores letter case; punctuation is preserved. All processing occurs in your browser. No records are uploaded.</p></section>
+<section class="panel"><h2>Need a broader AP review workflow?</h2><p>Optional paid tool from Practical Digital Studio:</p><ul><li><a rel="noopener noreferrer" href="https://dgrant30.gumroad.com/l/qiyjtr?utm_source=practical_digital_studio&amp;utm_medium=free_tool&amp;utm_campaign=invoice_review">Financial Leakage Workbench</a></li></ul></section><p><a href="/resources">All free tools</a></p><p><a href="/privacy">Privacy and limitations</a></p></main>
+<script>
+'use strict';
+const E=id=>document.getElementById(id), MAX=5000;
+const SAMPLE='vendor,invoice,amount,currency,date\nAcme Supplies,A-100,125.00,USD,2026-01-03\n acme supplies ,a-100,125,USD,2026-01-04\nAcme Supplies,A-101,125,USD,2026-01-08\nAcme Supplies,A-102,125,CAD,2026-01-08\nOther Vendor,A-100,125,USD,2026-01-05\nAcme Supplies,A-103,80,USD,2026-01-19';
+function parseCSV(text){
+ if(text.length>1000000)throw Error('CSV is too large.');
+ text=text.replace(/^\uFEFF/,'');let rows=[],row=[],field='',quoted=false,after=false;
+ function endField(){row.push(field);field='';after=false}
+ function endRow(){endField();if(row.some(x=>x.trim()!==''))rows.push(row);row=[];if(rows.length>MAX+1)throw Error('Maximum 5,000 records.')}
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(quoted){if(c==='"'){if(text[i+1]==='"'){field+='"';i++}else{quoted=false;after=true}}else field+=c;continue}
+  if(after&&c!==','&&c!=='\n'&&c!=='\r')throw Error('Unexpected character after quoted field.');
+  if(c==='"'){if(field)throw Error('Unexpected quote.');quoted=true}
+  else if(c===',')endField();
+  else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;endRow()}
+  else field+=c;
+ }
+ if(quoted)throw Error('Unclosed quoted field.');
+ if(field||row.length||after)endRow();
+ return rows;
+}
+function review(text){
+ const rows=parseCSV(text);if(rows.length<2)throw Error('CSV must contain a header and at least one record.');
+ const header=rows.shift().map(x=>x.trim().toLowerCase()), required=['vendor','invoice','amount','currency','date'];
+ if(new Set(header).size!==header.length||required.some(k=>!header.includes(k)))throw Error('Required unique headers: '+required.join(', '));
+ const ix=Object.fromEntries(required.map(k=>[k,header.indexOf(k)]));const exact=new Map(),amounts=new Map();
+ for(let i=0;i<rows.length;i++){
+  const row=rows[i],n=i+2;if(row.length!==header.length)throw Error('CSV record '+n+' has wrong column count.');
+  const get=k=>row[ix[k]].trim(),vendor=get('vendor').toLowerCase(),invoice=get('invoice').toLowerCase(),currency=get('currency').toUpperCase(),a=get('amount'),date=get('date');
+  if(!vendor||!invoice||vendor.length>250||invoice.length>250||!/^\d{1,10}(\.\d{1,2})?$/.test(a)||!/^[A-Z]{3}$/.test(currency)||!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error('Invalid data in CSV record '+n+'.');
+  const day=Date.parse(date+'T00:00:00Z');if(!Number.isFinite(day)||new Date(day).toISOString().slice(0,10)!==date)throw Error('Invalid date in record '+n+'.');
+  const cents=Math.round(Number(a)*100);if(cents<=0||!Number.isSafeInteger(cents))throw Error('Amount must be positive in record '+n+'.');
+  const x={n,vendor,invoice,currency,cents,day};const k=JSON.stringify([vendor,currency,invoice]),m=JSON.stringify([vendor,currency,cents]);if(!exact.has(k))exact.set(k,[]);exact.get(k).push(x);if(!amounts.has(m))amounts.set(m,[]);amounts.get(m).push(x);
+ }
+ const flags=[],marked=new Set();let exactCount=0,nearCount=0;
+ function add(reason,a){flags.push({reason,vendor:a[0].vendor,currency:a[0].currency,rows:a.map(x=>x.n).sort((a,b)=>a-b)});a.forEach(x=>marked.add(x.n))}
+ for(const a of exact.values())if(a.length>1){exactCount++;add('Repeated invoice number',a)}
+ for(const a of amounts.values()){
+  a.sort((x,y)=>x.day-y.day||x.n-y.n);const matches=new Set();
+  for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length&&a[j].day-a[i].day<=7*86400000;j++){if(a[i].invoice!==a[j].invoice){matches.add(a[i]);matches.add(a[j]);}}
+  if(matches.size){nearCount++;add('Same amount within 7 days (grouped)',[...matches])}
+ }
+ return {records:rows.length,exact:exactCount,near:nearCount,flagged:marked.size,flags};
+}
+let current=null;
+function display(result){current=result;for(const k of ['records','exact','near','flagged'])E(k).textContent=result?result[k]:0;E('results').replaceChildren();
+ if(result)for(const x of result.flags.slice(0,200)){const tr=document.createElement('tr');for(const v of [x.reason,x.vendor,x.currency,x.rows.join(', ')]){const td=document.createElement('td');td.textContent=v;tr.append(td)}E('results').append(tr)}
+ E('note').textContent=result?(result.flags.length>200?'First 200 groups displayed; export contains all groups.':result.flags.length?'Review flagged groups; some records may appear in multiple groups.':'No matches under these rules. This does not establish absence of duplicates.'):'Run the review to see results.';E('download').disabled=!result||!result.flags.length}
+E('sample').onclick=()=>{E('csv').value=SAMPLE;E('error').textContent='';display(null)};
+E('clear').onclick=()=>{E('csv').value='';E('file').value='';E('error').textContent='';display(null)};
+E('csv').oninput=()=>{display(null);E('error').textContent=''};
+E('file').onchange=async()=>{display(null);E('error').textContent='';try{const f=E('file').files[0];if(!f)return;if(f.size>1000000)throw Error('File exceeds 1 MB.');E('csv').value=await f.text()}catch(e){E('error').textContent=e.message}};
+E('run').onclick=()=>{try{display(review(E('csv').value));E('error').textContent=''}catch(e){display(null);E('error').textContent=e.message}};
+function cell(x){let s=String(x);if(/^[\s]*[=+@-]/.test(s)||/^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
+E('download').onclick=()=>{if(!current)return;const csv=['reason,vendor,currency,csv_record_numbers',...current.flags.map(x=>[x.reason,x.vendor,x.currency,x.rows.join(';')].map(cell).join(','))].join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='invoice-review.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),500)};
+E('sample').click();
+</script></body></html>
